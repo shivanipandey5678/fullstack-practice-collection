@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>React ToDo with Priority</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<style>
+  .taskComplete{
+    text-decoration: line-through;
+    color: rgb(197, 190, 190);
+  }
+</style>
+<body >
+     <div id="root"></div>
+   
+</body>
+</html>
+
+<script type="text/babel">
+
+  const App =() => {
+    
+    const [task,setTask]=React.useState("")
+    const [tasks,setTasks]=React.useState([])
+    const [priority,setPriority]=React.useState("Medium")
+
+    
+
+    function AddTask(){
+      if(task.trim()){
+        const newTask={
+          task:task,
+          complete:false,
+          priority:priority
+        }
+        setTasks([...tasks,newTask])
+        setTask("")
+      }
+    }
+
+    function toggleChange(index){
+        const updatedTask=tasks.map((el,i)=>i==index?{...el,complete:!el.complete}:el);
+        setTasks(updatedTask);
+    }
+
+    
+
+    function deleteTodo(index){
+      let afterDelList=tasks.filter((el,i)=>i!=index)
+      setTasks(afterDelList)
+    }
+
+  return(
+    <>
+      <h1>Todos</h1>
+      <div id="first_row">
+         <input type="text" value={task} placeholder='enter task' onChange={(e)=>setTask(e.target.value)}/>
+          <select name="" id="" onChange={(e)=>setPriority(e.target.value)} value={priority}>
+            <option value="High">High 🔴</option>
+            <option value="Medium">Medium 🟠</option>
+            <option value="Low">Low 🟢</option>
+         </select>
+         <button onClick={AddTask}>AddTask</button>
+      </div>
+      <hr/>
+     
+      <ul>
+         {tasks.map((el,i)=>(
+          <>
+          <div key={i} style={{margin:"4px 3px"}}>
+            <input type="checkbox" checked={el.complete} onChange={(e)=>{toggleChange(i)}}/>
+           <span className={el.complete?'taskComplete':''}>
+               Task:{el.task} Priority:({el.priority})
+           </span>
+           <span style={{ marginLeft: "10px", cursor: "pointer", color: "white",backgroundColor:"red",padding:"4px" ,borderRadius:'2px',fontSize:'10px'}} onClick={()=>deleteTodo(i)}>X</span>
+          </div>
+           
+           </>
+         ))}
+        
+      </ul>
+
+     
+    
+
+    </>
+  )
+  }
+
+
+  const root=ReactDOM.createRoot(document.getElementById('root'))
+  root.render(<App/>)
+</script>
+

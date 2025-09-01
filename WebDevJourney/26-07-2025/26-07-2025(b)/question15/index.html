@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .block{
+            width: 200px;
+            border:1px solid gray;
+            border-radius: 3px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 14px;
+        }
+
+        .description{
+            font-weight: 700;
+            width: 80%;
+            margin:auto
+        }
+
+        .box{
+            display: grid;
+            grid-template-columns: 1fr ;
+            gap: 1rem;
+            margin: auto;
+            padding: 15px;
+
+        }
+    
+
+        @media (min-width:600px) {
+            .box{
+                grid-template-columns: 1fr 1fr  ;
+            }
+        }
+
+        @media (min-width:992px) {
+            .box{
+                grid-template-columns: 1fr 1fr 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Explore Categories</h1>
+    <div class="box">
+        <div class="block">
+
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=60" alt="Nature" style="width: 200px;">
+            <h2>Nature</h2>
+            <p class="description">Reconnect with the outdoors through forests, mountains, and scenic landscapes.</p>
+        </div>
+       
+        <div class="block">
+
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60" alt="Travel" style="width: 200px;">
+            <h2>Travel</h2>
+            <p class="description">Discover exotic destinations and travel tips for your next adventure.</p>
+        </div>
+        <div class="block">
+
+            <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=800&q=60" alt="Food" style="width: 200px;">
+      <h2>Food</h2>
+      <p class="description">Explore recipes, dishes, and mouth-watering cuisines from around the globe.</p>
+        </div>
+
+        <div class="block">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=60" alt="Technology" style="width: 200px;">
+            <h2>Technology</h2>
+            <p class="description">Stay updated with the latest tech trends, gadgets, and innovations.</p>
+          </div>
+          
+          
+          <div class="block">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=60" alt="Fitness" style="width: 200px;">
+            <h2>Fitness</h2>
+            <p class="description">Boost your health with workouts, routines, and wellness tips.</p>
+          </div>
+          
+          
+          <div class="block">
+            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=60" alt="Books" style="width: 200px;">
+            <h2>Books</h2>
+            <p class="description">Dive into book reviews, reading lists, and literary recommendations.</p>
+          </div>
+          
+    </div>
+</body>
+</html>

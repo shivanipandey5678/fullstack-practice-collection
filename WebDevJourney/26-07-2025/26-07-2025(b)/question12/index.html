@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #block-element{
+            display: block;
+            width: 100%;
+            border: 2px solid pink;
+        }
+
+        #inline-element{
+           display: inline;
+           text-decoration-color: aqua;
+           border:2px solid red;
+        }
+
+        #inline-block-element{
+            display: inline-block;
+            width: 100px;
+            height: 70px;
+            margin-right: 30px;
+            padding: 4px;
+        }
+
+        #hidden-element{
+            display: none;
+          
+        }
+
+    </style>
+</head>
+<body>
+    <div>
+        <button id="block-element">block-element</button>
+        <button id="inline-element">inline-element</button>
+        <button id="inline-block-element">inline-block-element</button>
+        <div>
+            <button onclick="toggle()">toggle hidden-element</button>
+            <button id="hidden-element" >hidden-element</button>
+        </div>
+
+        <p>i onserved that block in which u can apply with,margin and all but in inline u can't and if u want to apply make it inline block.block elements own the complete line but inline element render on same line as the prev element.</p>
+       
+      
+    </div>
+</body>
+</html>
+<script>
+    
+    const hiddenbtn=document.getElementById('hidden-element');
+  
+    function toggle(){
+        if(hiddenbtn.style.display==="none"  || hiddenbtn.style.display === ""){
+            hiddenbtn.style.display="block"
+        }else{
+            hiddenbtn.style.display="none"
+        }
+        
+    }
+</script>
